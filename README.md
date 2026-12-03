@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 # SkyPoints Data Engineering Project
 
@@ -50,3 +51,7 @@ Automated tests are implemented using Pytest.
 
 ## Author
 Harshavardhan Biraris
+=======
+# SkyPoints_Assesment_Data_Engineering
+Python and PostgreSQL based ETL pipeline for airline loyalty member data.
+>>>>>>> 6c5ee07070e7133eb3514b4b983344c7309b9150
