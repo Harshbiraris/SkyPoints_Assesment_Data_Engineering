@@ -1,0 +1,86 @@
+
+-- =====================================================
+-- SKYPOINTS DATA ENGINEERING
+-- 01. DATABASE AND TABLE CREATION
+-- =====================================================
+
+-- 1. Create database and schema
+CREATE DATABASE IF NOT EXISTS SKYPOINTS_DB;
+
+CREATE SCHEMA IF NOT EXISTS SKYPOINTS_DB.PUBLIC;
+
+USE DATABASE SKYPOINTS_DB;
+USE SCHEMA PUBLIC;
+
+
+-- 2. RAW / LANDING TABLE
+-- Stores incoming source data before transformation.
+-- VARCHAR preserves the original source values.
+
+CREATE TABLE IF NOT EXISTS RAW_MEMBER_LANDING (
+    MEMBER_NAME       VARCHAR(255),
+    MEMBER_ID         VARCHAR(18),
+    ENROLLMENT_DATE   VARCHAR(20),
+    LAST_FLIGHT_DATE  VARCHAR(20),
+    TIER_CODE         VARCHAR(5),
+    AGENT_NAME        VARCHAR(255),
+    STATE             VARCHAR(5),
+    COUNTRY           VARCHAR(5),
+    POST_CODE         VARCHAR(10),
+    DOB               VARCHAR(20),
+    IS_ACTIVE         VARCHAR(1),
+
+    SOURCE_FILE       VARCHAR(255),
+    LOAD_TIMESTAMP    TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+);
+
+
+-- 3. STAGING TABLE
+-- Stores cleaned and transformed member records.
+
+CREATE TABLE IF NOT EXISTS STG_MEMBER (
+    MEMBER_ID         VARCHAR(18),
+    MEMBER_NAME       VARCHAR(255),
+    ENROLLMENT_DATE   DATE,
+    FLIGHT_DATE       DATE,
+    TIER_CODE         VARCHAR(5),
+    AGENT_NAME        VARCHAR(255),
+    STATE             VARCHAR(5),
+    COUNTRY           VARCHAR(5),
+    POST_CODE         VARCHAR(10),
+    DOB               DATE,
+    IS_ACTIVE         VARCHAR(1),
+
+    MEMBER_TYPE       VARCHAR(50),
+    AGE               NUMBER(3,0),
+    STALE_MEMBER      BOOLEAN,
+
+    PROCESSING_DATE   DATE,
+    VALIDATION_ERRORS VARCHAR(2000),
+
+    LOAD_TIMESTAMP    TIMESTAMP_NTZ DEFAULT CURRENT_TIMESTAMP()
+);
+
+
+-- 4. COUNTRY-SPECIFIC TARGET TABLES
+-- Same standardized structure as staging.
+
+CREATE TABLE IF NOT EXISTS MEMBER_AU
+LIKE STG_MEMBER;
+
+CREATE TABLE IF NOT EXISTS MEMBER_USA
+LIKE STG_MEMBER;
+
+CREATE TABLE IF NOT EXISTS MEMBER_IND
+LIKE STG_MEMBER;
+
+CREATE TABLE IF NOT EXISTS MEMBER_PHIL
+LIKE STG_MEMBER;
+
+CREATE TABLE IF NOT EXISTS MEMBER_CAN
+LIKE STG_MEMBER;
+
+
+-- 5. Verify table creation
+
+SHOW TABLES IN SCHEMA SKYPOINTS_DB.PUBLIC;

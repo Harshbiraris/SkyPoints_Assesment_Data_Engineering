@@ -1,0 +1,4 @@
+Member_ID,Member_Name,Enrollment_Date,Flight_Date,Tier_Code,DOB,Country,Member_Type
+1,Vikas,2022-01-01,2022-06-15,SLV,1998-12-01,IND,I
+2,Rahul,2022-03-05,2022-03-10,GLD,1982-08-13,IND,C
+3,Sameer,2022-02-20,2022-02-25,GLD,1952-08-13,IND,I

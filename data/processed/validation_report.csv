@@ -1,0 +1,8 @@
+Validation,Failed_Records,Status
+Mandatory Member_ID,0,PASS
+Mandatory Member_Name,0,PASS
+Mandatory Enrollment_Date,1,FAIL
+Unique Member_ID within Country,0,PASS
+Enrollment Date Not In Future,0,PASS
+DOB Not In Future,0,PASS
+Flight Date After Enrollment,0,PASS

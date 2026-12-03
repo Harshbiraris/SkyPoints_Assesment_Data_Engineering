@@ -1,0 +1,2 @@
+Member_ID,Member_Name,Enrollment_Date,Flight_Date,Tier_Code,DOB,Country,Member_Type,Age,Stale_Member,Processing_Date,Validation_Errors
+2,Jonnathan,,2022-01-05,GLD,1997-12-13,AU,,28.0,True,2026-12-04,Missing or invalid Enrollment_Date

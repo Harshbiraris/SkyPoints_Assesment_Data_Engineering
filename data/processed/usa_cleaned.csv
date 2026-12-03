@@ -1,0 +1,4 @@
+Member_ID,Member_Name,Enrollment_Date,Flight_Date,Tier_Code,DOB,Country,Member_Type
+1,Sam,2022-06-15,2022-08-20,PLT,,USA,
+2,John,2022-01-05,2022-01-15,SLV,,USA,
+3,Mike,2021-12-28,2021-12-30,GLD,,USA,
